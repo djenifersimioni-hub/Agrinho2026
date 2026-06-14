@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrinho 2026 - Conexão Campo e Cidade</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5fff5;
+    color:#333;
+}
+
+header{
+    background:linear-gradient(135deg,#2e7d32,#66bb6a);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+header h1{
+    font-size:3rem;
+}
+
+header p{
+    margin-top:15px;
+    font-size:1.2rem;
+}
+
+nav{
+    background:#1b5e20;
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+section{
+    padding:60px 10%;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:30px;
+    color:#2e7d32;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.hero-img{
+    width:100%;
+    border-radius:20px;
+    margin-top:25px;
+}
+
+.game-container{
+    text-align:center;
+}
+
+canvas{
+    background:linear-gradient(#87ceeb,#dcedc8);
+    border:4px solid #2e7d32;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+.info{
+    font-size:1.2rem;
+    margin-top:10px;
+}
+
+footer{
+    background:#1b5e20;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.botao{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.botao:hover{
+    background:#1b5e20;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 AGRINHO 2026</h1>
+    <p>Conectando Campo, Cidade, Tecnologia e Sustentabilidade</p>
+</header>
+
+<nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#tecnologia">Tecnologia</a>
+    <a href="#sustentabilidade">Sustentabilidade</a>
+    <a href="#jogo">Minijogo</a>
+</nav>
+
+<section id="sobre">
+    <h2 class="titulo">🌾 A Importância do Campo</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Produção de Alimentos</h3>
+            <p>
+                O campo produz os alimentos que chegam diariamente às mesas
+                das famílias brasileiras, garantindo nutrição e qualidade de vida.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Economia</h3>
+            <p>
+                O agronegócio é um dos principais setores da economia,
+                gerando empregos e desenvolvimento.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Integração Campo-Cidade</h3>
+            <p>
+                Campo e cidade dependem um do outro para crescer de forma
+                equilibrada e sustentável.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="tecnologia">
+    <h2 class="titulo">🚜 Tecnologia no Agro</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Drones</h3>
+            <p>
+                Monitoram plantações, ajudam na aplicação de insumos
+                e aumentam a produtividade.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Inteligência Artificial</h3>
+            <p>
+                Analisa dados climáticos e auxilia produtores na tomada de decisões.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Agricultura de Precisão</h3>
+            <p>
+                Utiliza sensores e GPS para reduzir desperdícios e melhorar resultados.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="sustentabilidade">
+    <h2 class="titulo">🌍 Sustentabilidade</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Preservação Ambiental</h3>
+            <p>
+                Cuidar das florestas, rios e solos garante recursos para futuras gerações.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Energia Limpa</h3>
+            <p>
+                Fontes renováveis ajudam a reduzir impactos ambientais.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Consumo Consciente</h3>
+            <p>
+                Pequenas atitudes fazem grande diferença para o planeta.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="jogo">
+    <h2 class="titulo">🎮 Minijogo: Colha os Alimentos!</h2>
+
+    <div class="game-container">
+        <p>
+            Use as teclas ← e → para mover o agricultor.
+            Pegue frutas e legumes 🍎🥕 e evite o lixo 🗑️.
+        </p>
+
+        <div class="info">
+            Pontos: <span id="score">0</span>
+        </div>
+
+        <canvas id="game" width="700" height="400"></canvas>
+
+        <br>
+        <button class="botao" onclick="reiniciar()">
+            Reiniciar Jogo
+        </button>
+    </div>
+</section>
+
+<footer>
+    <h3>🌱 Agrinho 2026</h3>
+    <p>Educação, Sustentabilidade e Inovação para um Futuro Melhor.</p>
+</footer>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let score = 0;
+
+const player = {
+    x: 320,
+    y: 340,
+    width: 60,
+    height: 50,
+    speed: 7
+};
+
+const items = [];
+
+function criarItem(){
+    items.push({
+        x: Math.random()*650,
+        y: -20,
+        size: 35,
+        speed: 2 + Math.random()*3,
+        tipo: Math.random() > 0.25 ? "comida" : "lixo"
+    });
+}
+
+setInterval(criarItem, 900);
+
+const keys = {};
+
+document.addEventListener("keydown",(e)=>{
+    keys[e.key]=true;
+});
+
+document.addEventListener("keyup",(e)=>{
+    keys[e.key]=false;
+});
+
+function atualizar(){
+    if(keys["ArrowLeft"]){
+        player.x -= player.speed;
+    }
+
+    if(keys["ArrowRight"]){
+        player.x += player.speed;
+    }
+
+    if(player.x < 0) player.x = 0;
+    if(player.x > canvas.width-player.width)
+        player.x = canvas.width-player.width;
+
+    for(let i=items.length-1;i>=0;i--){
+        items[i].y += items[i].speed;
+
+        if(
+            items[i].x < player.x + player.width &&
+            items[i].x + items[i].size > player.x &&
+            items[i].y < player.y + player.height &&
+            items[i].y + items[i].size > player.y
+        ){
+
+            if(items[i].tipo === "comida"){
+                score += 10;
+            }else{
+                score -= 15;
+            }
+
+            document.getElementById("score").innerText = score;
+            items.splice(i,1);
+        }
+
+        if(items[i] && items[i].y > canvas.height){
+            items.splice(i,1);
+        }
+    }
+}
+
+function desenhar(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#4CAF50";
+    ctx.fillRect(0,380,700,20);
+
+    ctx.fillStyle="#795548";
+    ctx.fillRect(player.x,player.y,player.width,player.height);
+
+    ctx.font="30px Arial";
+
+    items.forEach(item=>{
+        if(item.tipo==="comida"){
+            ctx.fillText("🍎",item.x,item.y);
+        }else{
+            ctx.fillText("🗑️",item.x,item.y);
+        }
+    });
+
+    ctx.fillText("👨‍🌾",player.x,player.y+30);
+}
+
+function loop(){
+    atualizar();
+    desenhar();
+    requestAnimationFrame(loop);
+}
+
+function reiniciar(){
+    score = 0;
+    items.length = 0;
+    document.getElementById("score").innerText = score;
+}
+
+loop();
+</script>
+
+</body>
+</html>
